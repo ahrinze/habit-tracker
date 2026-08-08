@@ -20,8 +20,10 @@ type application struct {
 }
 
 func (app *application) Run() error {
+	// Create channel for server error
 	errCh := make(chan error)
 
+	// Start server in the background
 	go func() {
 		app.Logger.Info("starting application server")
 
@@ -30,6 +32,7 @@ func (app *application) Run() error {
 		}
 	}()
 
+	// Listen for operating system shutdown signal.
 	ctx, stop := signal.NotifyContext(
 		context.Background(),
 		syscall.SIGINT,
@@ -37,6 +40,7 @@ func (app *application) Run() error {
 	)
 	defer stop()
 
+	// Wait for which ever event happens first
 	select {
 	case err := <-errCh:
 		return err
@@ -44,6 +48,7 @@ func (app *application) Run() error {
 		app.Logger.Info("received shutdown signal")
 	}
 
+	// Gracefully shutdown the server
 	shutdownCtx, cancel := context.WithTimeout(
 		context.Background(),
 		app.Config.HttpServer.ShutDownTimeout*time.Second,

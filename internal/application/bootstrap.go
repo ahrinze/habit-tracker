@@ -13,7 +13,8 @@ import (
 )
 
 func New() *application {
-	if err := godotenv.Load("./../../.env"); err != nil {
+	// Load environment variables into the app (dev only)
+	if err := godotenv.Load(); err != nil {
 		log.Println("couldn't load .env files")
 	}
 
