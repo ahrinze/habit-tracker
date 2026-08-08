@@ -12,7 +12,7 @@ import (
 	"github.com/joho/godotenv"
 )
 
-func New() *Application {
+func New() *application {
 	if err := godotenv.Load("./../../.env"); err != nil {
 		log.Println("couldn't load .env files")
 	}
@@ -27,7 +27,7 @@ func New() *Application {
 
 	srv := server.New(cfg, mux)
 
-	return &Application{
+	return &application{
 		Config: cfg,
 		Logger: log,
 		Server: srv,

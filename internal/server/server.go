@@ -9,7 +9,6 @@ import (
 
 type Server struct {
 	httpServer *http.Server
-	config     config.Config
 }
 
 func New(cfg config.Config, mux *http.ServeMux) *Server {
@@ -25,7 +24,6 @@ func New(cfg config.Config, mux *http.ServeMux) *Server {
 
 	return &Server{
 		httpServer: httpServer,
-		config:     cfg,
 	}
 }
 

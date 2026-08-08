@@ -16,6 +16,7 @@ type httpServerConfig struct {
 	IdleTimeout       time.Duration
 	WriteTimeout      time.Duration
 	ReadHeaderTimeout time.Duration
+	ShutDownTimeout   time.Duration
 }
 
 func Load() Config {

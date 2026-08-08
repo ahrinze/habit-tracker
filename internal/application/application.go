@@ -5,41 +5,56 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"os/signal"
+	"syscall"
 	"time"
 
 	"github.com/ahrinze/habit-tracker/internal/config"
 	"github.com/ahrinze/habit-tracker/internal/server"
 )
 
-type Application struct {
+type application struct {
 	Config config.Config
 	Logger *slog.Logger
 	Server *server.Server
 }
 
-func (app *Application) Start() <-chan error {
-	errCh := make(chan error, 1)
+func (app *application) Run() error {
+	errCh := make(chan error)
 
 	go func() {
-		app.Logger.Info(
-			"starting server",
-			"addr", app.Config.HttpServer.Addr,
-		)
+		app.Logger.Info("starting application server")
 
 		if err := app.Server.Start(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			errCh <- err
 		}
 	}()
 
-	return errCh
-}
+	ctx, stop := signal.NotifyContext(
+		context.Background(),
+		syscall.SIGINT,
+		syscall.SIGTERM,
+	)
+	defer stop()
 
-func (app *Application) Shutdown() error {
+	select {
+	case err := <-errCh:
+		return err
+	case <-ctx.Done():
+		app.Logger.Info("received shutdown signal")
+	}
+
 	shutdownCtx, cancel := context.WithTimeout(
 		context.Background(),
-		30*time.Second,
+		app.Config.HttpServer.ShutDownTimeout*time.Second,
 	)
 	defer cancel()
 
-	return app.Server.Shutdown(shutdownCtx)
+	if err := app.Server.Shutdown(shutdownCtx); err != nil {
+		return err
+	}
+
+	app.Logger.Info("application shutdown complete")
+
+	return nil
 }
