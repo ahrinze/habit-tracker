@@ -61,6 +61,11 @@ func (app *application) Run() error {
 		return err
 	}
 
+	// Shutdown the database
+	if err := app.Database.Close(); err != nil {
+		return err
+	}
+
 	app.Logger.Info("application shutdown complete")
 
 	return nil
