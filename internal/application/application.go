@@ -9,7 +9,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/ahrinze/habit-tracker/internal/config"
+	"github.com/ahrinze/habit-tracker/internal/infrastructure/config"
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/database"
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/server"
 )

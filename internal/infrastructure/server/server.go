@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/ahrinze/habit-tracker/internal/config"
+	"github.com/ahrinze/habit-tracker/internal/infrastructure/config"
 )
 
 type Server struct {
