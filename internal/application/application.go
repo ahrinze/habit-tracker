@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/config"
-	"github.com/ahrinze/habit-tracker/internal/infrastructure/database"
+	postgres "github.com/ahrinze/habit-tracker/internal/infrastructure/database"
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/server"
 )
 
@@ -18,7 +18,7 @@ type application struct {
 	Config   config.Config
 	Logger   *slog.Logger
 	Server   *server.Server
-	Database *database.Database
+	Database *postgres.Database
 }
 
 func (app *application) Run() error {

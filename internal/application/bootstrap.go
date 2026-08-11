@@ -7,7 +7,7 @@ import (
 	"net/http"
 
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/config"
-	"github.com/ahrinze/habit-tracker/internal/infrastructure/database"
+	postgres "github.com/ahrinze/habit-tracker/internal/infrastructure/database"
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/logger"
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/server"
 	"github.com/joho/godotenv"
@@ -24,7 +24,7 @@ func New() (*application, error) {
 
 	cfg := config.Load()
 
-	db, err := database.New(cfg)
+	db, err := postgres.New(cfg)
 	if err != nil {
 		return nil, err
 	}
