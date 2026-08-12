@@ -10,15 +10,15 @@ import (
 	"time"
 
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/config"
-	postgres "github.com/ahrinze/habit-tracker/internal/infrastructure/database"
+	"github.com/ahrinze/habit-tracker/internal/infrastructure/database/postgres"
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/server"
 )
 
 type application struct {
-	Config   config.Config
+	config   config.Config
 	Logger   *slog.Logger
-	Server   *server.Server
-	Database *postgres.Database
+	server   *server.Server
+	database *postgres.Database
 }
 
 func (app *application) Run() error {
@@ -29,7 +29,7 @@ func (app *application) Run() error {
 	go func() {
 		app.Logger.Info("starting application server")
 
-		if err := app.Server.Start(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		if err := app.server.Start(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			errCh <- err
 		}
 	}()
@@ -53,16 +53,16 @@ func (app *application) Run() error {
 	// Gracefully shutdown the server
 	shutdownCtx, cancel := context.WithTimeout(
 		context.Background(),
-		app.Config.HttpServer.ShutDownTimeout*time.Second,
+		app.config.HttpServer.ShutDownTimeout*time.Second,
 	)
 	defer cancel()
 
-	if err := app.Server.Shutdown(shutdownCtx); err != nil {
+	if err := app.server.Shutdown(shutdownCtx); err != nil {
 		return err
 	}
 
 	// Shutdown the database
-	if err := app.Database.Close(); err != nil {
+	if err := app.database.Close(); err != nil {
 		return err
 	}
 

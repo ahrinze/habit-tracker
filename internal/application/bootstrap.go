@@ -6,10 +6,15 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/ahrinze/habit-tracker/internal/domain/auth"
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/config"
-	postgres "github.com/ahrinze/habit-tracker/internal/infrastructure/database"
+	"github.com/ahrinze/habit-tracker/internal/infrastructure/database/postgres"
+	"github.com/ahrinze/habit-tracker/internal/infrastructure/hasher"
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/logger"
 	"github.com/ahrinze/habit-tracker/internal/infrastructure/server"
+	"github.com/ahrinze/habit-tracker/internal/infrastructure/tokenizer"
+	"github.com/ahrinze/habit-tracker/internal/transport/http/handler"
+	"github.com/ahrinze/habit-tracker/internal/transport/http/router"
 	"github.com/joho/godotenv"
 )
 
@@ -19,7 +24,6 @@ func New() (*application, error) {
 		log.Println("couldn't load .env files")
 	}
 
-	// Load all application infra
 	log := logger.New()
 
 	cfg := config.Load()
@@ -29,17 +33,31 @@ func New() (*application, error) {
 		return nil, err
 	}
 
-	mux := http.NewServeMux()
+	// Repositories
+	userRepo := postgres.NewUserRepository(db.DB)
+	authRepo := postgres.NewAuthRepository(db.DB)
+	sessionRepo := postgres.NewSessionRepoitory(db.DB)
+
+	tokenizer := tokenizer.NewTokenizer()
+
+	hasher := hasher.NewHasher()
+
+	authService := auth.NewAuthService(userRepo, authRepo, sessionRepo, tokenizer, hasher)
+
+	authHandler := handler.NewAuthHandler(authService)
+
+	mux := router.NewRouter()
+	mux.HandleFunc("POST /login", authHandler.Login)
 	// TODO; Move all routers into the router package
 	mux.HandleFunc("/health", healthHandler)
 
 	srv := server.New(cfg, mux)
 
 	return &application{
-		Config:   cfg,
+		config:   cfg,
 		Logger:   log,
-		Server:   srv,
-		Database: db,
+		server:   srv,
+		database: db,
 	}, nil
 }
 
