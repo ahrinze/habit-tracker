@@ -41,7 +41,7 @@ func Load() Config {
 	}
 
 	db := databaseConfig{
-		DSN:          getEnvString("DB_DSN", "postgres://postgres:password@localhost:5432/habit_tracker?sslmode=disable"),
+		DSN:          getEnvString("DB_DSN", "postgresql://postgres:postgres@localhost:5432/habit_tracker?sslmode=disable"),
 		MaxIdleConns: getEnvInt("DB_MAX_IDLE_CONNS", 10),
 		MaxOpenConns: getEnvInt("DB_MAX_OPEN_CONNS", 25),
 		MaxLifeTime:  getEnvTime("DB_MAX_LIFE_TIME", 1*time.Hour),
