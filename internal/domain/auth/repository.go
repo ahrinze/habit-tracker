@@ -19,10 +19,10 @@ type SessionRepository interface {
 }
 
 type Tokenizer interface {
-	GenerateAccessToken(ctx context.Context) (string, error)
-	GenerateRefreshToken(ctx context.Context) (string, error)
-	VerifyAccessToken(ctx context.Context, token string) error
-	VerifyRefreshToken(ctx context.Context, token string) error
+	GenerateAccessToken(id uuid.UUID) (string, error)
+	GenerateRefreshToken(id uuid.UUID) (string, error)
+	VerifyAccessToken(tokenString string) (*TokenClaims, error)
+	VerifyRefreshToken(tokenString string) (*TokenClaims, error)
 }
 
 type Hasher interface {

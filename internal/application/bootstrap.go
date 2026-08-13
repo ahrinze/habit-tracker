@@ -38,7 +38,7 @@ func New() (*application, error) {
 	authRepo := postgres.NewAuthRepository(db.DB)
 	sessionRepo := postgres.NewSessionRepoitory(db.DB)
 
-	tokenizer := tokenizer.NewTokenizer()
+	tokenizer := tokenizer.NewTokenizer(cfg)
 
 	hasher := hasher.NewHasher()
 

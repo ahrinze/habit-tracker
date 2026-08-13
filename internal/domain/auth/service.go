@@ -63,13 +63,13 @@ func (a *AuthService) Login(ctx context.Context, req *LoginRequest) (*LoginRespo
 	}
 
 	// Generate access tokens
-	accessToken, err := a.tokenizer.GenerateAccessToken(ctx)
+	accessToken, err := a.tokenizer.GenerateAccessToken(user.ID)
 	if err != nil {
 		return nil, err
 	}
 
 	// Generate refresh tokens
-	refreshToken, err := a.tokenizer.GenerateRefreshToken(ctx)
+	refreshToken, err := a.tokenizer.GenerateRefreshToken(user.ID)
 	if err != nil {
 		return nil, err
 	}

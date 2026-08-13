@@ -6,6 +6,11 @@ import (
 	"github.com/google/uuid"
 )
 
+const (
+	TokenTypeAccess  = "access"
+	TokenTypeRefresh = "refresh"
+)
+
 type User struct {
 	ID        uuid.UUID
 	Username  string
@@ -26,4 +31,10 @@ type Session struct {
 	RefreshTokenExpiresAt time.Duration
 	CreatedAt             time.Duration
 	UpdatedAt             time.Duration
+}
+
+type TokenClaims struct {
+	UserID    uuid.UUID
+	ExpiresAt time.Duration
+	TokenType string
 }
