@@ -1,6 +1,6 @@
 -- Create users table
 CREATE TABLE users (
-    id UUID PRIMARY KEY,
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     username VARCHAR(10) UNIQUE NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ
@@ -25,7 +25,7 @@ CREATE TABLE sessions (
 
 -- Create habit table
 CREATE TABLE habits (
-    id UUID PRIMARY KEY,
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID REFERENCES users(id) NOT NULL,
     name TEXT NOT NULL,
     description TEXT,
@@ -35,7 +35,7 @@ CREATE TABLE habits (
 
 -- Create habit log table
 CREATE TABLE habit_logs (
-    id UUID PRIMARY KEY,
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     habit_id UUID REFERENCES habits(id) ON DELETE CASCADE NOT NULL,
     is_completed BOOL DEFAULT false,
     log_date TIMESTAMPTZ NOT NULL,

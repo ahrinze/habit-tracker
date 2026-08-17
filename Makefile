@@ -9,6 +9,10 @@ tidy:
 	go mod download
 	go mod tidy
 
+# Seed workflow
+seed:
+	go run ./cmd/seed/main.go
+
 # Database Migration Commands
 migrate-up:
 	migrate -database "${DB_DSN}" -path migrations up
