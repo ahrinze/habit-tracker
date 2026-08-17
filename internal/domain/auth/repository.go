@@ -26,6 +26,6 @@ type Tokenizer interface {
 }
 
 type Hasher interface {
-	Hash(ctx context.Context, text string) (string, error)
-	Compare(ctx context.Context, hash string, text string) error
+	Hash(password string) (string, error)
+	Compare(encodedHash string, password string) error
 }

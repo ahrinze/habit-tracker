@@ -58,7 +58,7 @@ func (a *AuthService) Login(ctx context.Context, req *LoginRequest) (*LoginRespo
 	passwordHash := auth.PasswordHash
 
 	// Compare password
-	if err := a.hasher.Compare(ctx, passwordHash, req.Password); err != nil {
+	if err := a.hasher.Compare(passwordHash, req.Password); err != nil {
 		return nil, ErrInvalidCredential
 	}
 
