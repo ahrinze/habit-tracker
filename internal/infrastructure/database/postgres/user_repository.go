@@ -35,5 +35,5 @@ func (p *UserRepository) FindUserByUsername(ctx context.Context, username string
 		return nil, err
 	}
 
-	return user, auth.ErrUsernameNotFound
+	return user, nil
 }

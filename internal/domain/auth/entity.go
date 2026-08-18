@@ -14,15 +14,15 @@ const (
 type User struct {
 	ID        uuid.UUID
 	Username  string
-	CreatedAt time.Duration
-	UpdatedAt time.Duration
+	CreatedAt time.Time
+	UpdatedAt *time.Time
 }
 
 type Auth struct {
 	UserID       uuid.UUID
 	PasswordHash string
-	CreatedAt    time.Duration
-	UpdatedAt    time.Duration
+	CreatedAt    time.Time
+	UpdatedAt    time.Time
 }
 
 type Session struct {

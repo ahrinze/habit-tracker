@@ -2,6 +2,6 @@ SELECT
     user_id,
     password_hash
 FROM
-    auth
+    auths
 WHERE
-    user_id = $id
+    user_id = $1;

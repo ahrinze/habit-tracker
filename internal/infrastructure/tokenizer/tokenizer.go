@@ -63,7 +63,7 @@ func (t *Tokenizer) GenerateRefreshToken(id uuid.UUID) (string, error) {
 	}
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 
-	return token.SignedString(t.cfg.RefreshTokenSecretKey)
+	return token.SignedString([]byte(t.cfg.AccessTokenSecretKey))
 }
 
 func (t *Tokenizer) VerifyRefreshToken(tokenString string) (*auth.TokenClaims, error) {

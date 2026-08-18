@@ -19,9 +19,9 @@ type LoginRequest struct {
 }
 
 type LoginResponse struct {
-	data         *User
-	refreshToken string
-	accessToken  string
+	User         *User
+	RefreshToken string
+	AccessToken  string
 }
 
 func NewAuthService(user UserRepository, auth AuthRepository, session SessionRepository, tokenizer Tokenizer, hasher Hasher) *AuthService {
@@ -54,7 +54,10 @@ func (a *AuthService) Login(ctx context.Context, req *LoginRequest) (*LoginRespo
 	}
 
 	// Find password by userID
-	auth, _ := a.auth.FindUserbyID(ctx, user.ID)
+	auth, err := a.auth.FindUserbyID(ctx, user.ID)
+	if err != nil {
+		return nil, ErrInvalidCredential
+	}
 	passwordHash := auth.PasswordHash
 
 	// Compare password
@@ -74,9 +77,11 @@ func (a *AuthService) Login(ctx context.Context, req *LoginRequest) (*LoginRespo
 		return nil, err
 	}
 
+	// Persist session
+
 	return &LoginResponse{
-		data:         user,
-		accessToken:  accessToken,
-		refreshToken: refreshToken,
+		User:         user,
+		AccessToken:  accessToken,
+		RefreshToken: refreshToken,
 	}, nil
 }
