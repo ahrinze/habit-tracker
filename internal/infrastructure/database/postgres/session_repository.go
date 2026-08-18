@@ -37,3 +37,18 @@ func (a *SessionRepository) FindUserbyID(ctx context.Context, id uuid.UUID) (*au
 
 	return session, nil
 }
+
+func (a *SessionRepository) CreateSession(ctx context.Context, id uuid.UUID, refreshToken string) error {
+	_, err := a.db.ExecContext(
+		ctx,
+		`
+		INSERT INTO
+			sessions (user_id, refresh_token)
+		VALUES
+			($1, $2);
+		`,
+		id,
+		refreshToken,
+	)
+	return err
+}

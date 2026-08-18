@@ -3,6 +3,8 @@ package auth
 import (
 	"context"
 	"strings"
+
+	"github.com/ahrinze/habit-tracker/internal/infrastructure/logger"
 )
 
 type AuthService struct {
@@ -77,7 +79,13 @@ func (a *AuthService) Login(ctx context.Context, req *LoginRequest) (*LoginRespo
 		return nil, err
 	}
 
+	logger.New().Info(refreshToken)
+
 	// Persist session
+	if err := a.session.CreateSession(ctx, user.ID, refreshToken); err != nil {
+		logger.New().Error(err.Error())
+		return nil, err
+	}
 
 	return &LoginResponse{
 		User:         user,

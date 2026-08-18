@@ -17,8 +17,7 @@ CREATE TABLE auths (
 -- Create session table
 CREATE TABLE sessions (
     user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-    refresh_token_hash VARCHAR(64),
-    refresh_token_hash_expire TIMESTAMPTZ,
+    refresh_token VARCHAR(270),
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ
 );

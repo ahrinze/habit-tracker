@@ -16,6 +16,7 @@ type AuthRepository interface {
 
 type SessionRepository interface {
 	FindUserbyID(ctx context.Context, id uuid.UUID) (*Session, error)
+	CreateSession(ctx context.Context, id uuid.UUID, refreshToken string) error
 }
 
 type Tokenizer interface {
