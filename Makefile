@@ -3,7 +3,7 @@ DB_DSN = postgresql://postgres:postgres@localhost:5432/habit_tracker?sslmode=dis
 
 # Go Workflow Commands
 run:
-	go run ./cmd/api/main.go
+	air
 
 tidy:
 	go mod download
